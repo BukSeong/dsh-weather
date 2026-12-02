@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Meteorología",
+    "description": "En la barra lateral izquierda, abre «DSH Meteorología» para consultar el pronóstico diario de ciudades de China y del mundo desde hoy hasta los próximos 7 días. Añade varias ciudades en el panel Ciudades y consúltalas todas a la vez. Las herramientas weather_forecast y weather_cities permiten a DSH obtener el tiempo en tareas no atendidas sin abrir la interfaz. Las ciudades chinas usan un índice administrativo local; el resto se busca con Open-Meteo / GeoNames. El tiempo procede de MET Norway. Las consultas envían el nombre o las coordenadas a los servicios públicos correspondientes y los resultados se guardan en caché durante 10 minutos. Al desactivar el plugin se eliminan la entrada lateral y las herramientas."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Biro Cuaca DSH",
+    "description": "Buka “Biro Cuaca DSH” di bar sisi kiri untuk melihat ramalan harian bandar di China dan luar negara dari hari ini hingga 7 hari ke hadapan. Tambah beberapa bandar dalam panel Bandar, kemudian cari semuanya sekali gus. Alat weather_forecast dan weather_cities membolehkan DSH mendapatkan cuaca semasa tugasan tanpa pengawasan tanpa membuka antara muka. Bandar China menggunakan indeks pentadbiran tempatan; tempat lain dicari melalui Open-Meteo / GeoNames. Data cuaca daripada MET Norway. Pertanyaan menghantar nama bandar atau koordinat kepada perkhidmatan awam berkaitan dan keputusan dicache selama 10 minit. Menyahaktifkan plugin membuang entri bar sisi dan alat tersebut."
+  }
+}

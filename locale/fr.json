@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Météo DSH",
+    "description": "Dans la barre latérale gauche, ouvrez « Météo DSH » pour consulter les prévisions quotidiennes des villes de Chine et du monde, d'aujourd'hui à J+7. Ajoutez plusieurs villes dans le panneau Villes, puis interrogez-les toutes en une fois. Les outils weather_forecast et weather_cities permettent à DSH d'obtenir la météo pendant des tâches non surveillées, sans ouvrir l'interface. Les villes chinoises utilisent un index administratif local ; les autres passent par Open-Meteo / GeoNames. Les données météo viennent de MET Norway. Les requêtes envoient le nom ou les coordonnées aux services publics concernés et les résultats sont mis en cache 10 minutes. Désactiver le plugin retire l'entrée latérale et les outils."
+  }
+}

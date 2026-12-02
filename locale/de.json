@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Wetterdienst",
+    "description": "Öffne in der linken Seitenleiste den „DSH Wetterdienst“, um Tagesvorhersagen für Städte in China und weltweit von heute bis 7 Tage voraus abzurufen. Füge mehrere Städte im Bereich Städte hinzu und frage sie auf einmal ab. Die Tools weather_forecast und weather_cities ermöglichen DSH, auch in unbeaufsichtigten Aufgaben Wetterdaten abzurufen, ohne die Oberfläche zu öffnen. Chinesische Städte nutzen einen lokalen Verwaltungsindex; andere Orte werden über Open-Meteo / GeoNames gesucht. Die Wetterdaten stammen von MET Norway. Abfragen senden den Stadtnamen oder die Koordinaten an die jeweiligen öffentlichen Dienste; Ergebnisse werden 10 Minuten zwischengespeichert. Beim Deaktivieren werden Seitenleisten-Eintrag und Tools entfernt."
+  }
+}
