@@ -97,7 +97,12 @@ cd dsh-weather
 node --check index.js
 node --check client.js
 node scripts/build-china-cities.mjs   # 仅在更新中国城市数据时运行，首次会自动下载 city-geo 源数据
+node test/host.test.mjs               # Host 工具注册与 webServer 延迟注入
 node test/smoke.mjs
 ```
 
 `test/smoke.mjs` 会访问 Open-Meteo 与 MET Norway，并写入一个临时目录，不会改动真实城市列表。第三方数据与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 故障排查
+
+侧边栏显示“未连接到插件后端”时，先刷新页面；仍失败则检查 `http://127.0.0.1:<DSH端口>/dsh-weather/api/health`。Host 端 API 会等待 `webServer` 服务可用后再注册，而不是在冷启动时直接放弃注册。

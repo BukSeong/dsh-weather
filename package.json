@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-weather",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "DSH 气象局：侧边栏批量城市天气预报，以及供自动化任务调用的 weather_forecast / weather_cities 工具。",
@@ -25,7 +25,7 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
-    "test": "node test/smoke.mjs"
+    "test": "node test/host.test.mjs && node test/smoke.mjs"
   },
   "dsh": {
     "bundle": {

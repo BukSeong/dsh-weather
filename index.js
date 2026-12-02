@@ -24,8 +24,13 @@ export function apply(ctx) {
   ctx.effect(() => ctx.tools.register(forecastTool), 'dsh-weather: weather_forecast tool')
   ctx.effect(() => ctx.tools.register(citiesTool), 'dsh-weather: weather_cities tool')
 
-  const webServer = typeof ctx.get === 'function' ? ctx.get('webServer') : undefined
-  if (webServer) {
-    ctx.effect(() => registerWeatherApi(webServer, service), 'dsh-weather: sidebar API')
-  }
+  // The API must wait for webServer: a cold boot mounts this plugin before the
+  // Web server service exists. Keeping the tools outside this injected child
+  // lets headless profiles use the forecast tools even without a Web server.
+  ctx.inject(['webServer'], (webCtx) => {
+    webCtx.effect(
+      () => registerWeatherApi(webCtx.webServer, service),
+      'dsh-weather: sidebar API',
+    )
+  })
 }
