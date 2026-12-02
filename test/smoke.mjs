@@ -55,6 +55,27 @@ try {
     console.log('out of range:', error.code)
   }
 
+  const negativeOffset = await service.setUtcOffset(-720)
+  console.log('UTC-12 state:', negativeOffset.utcOffsetLabel, negativeOffset.today, negativeOffset.range)
+  if (negativeOffset.today !== '2026-12-01') {
+    throw new Error(`UTC-12 date regression: ${negativeOffset.today}`)
+  }
+
+  const nepalOffset = await service.setUtcOffset(345)
+  console.log('UTC+5:45 state:', nepalOffset.utcOffsetLabel, nepalOffset.today, nepalOffset.range)
+  if (nepalOffset.utcOffsetMinutes !== 345 || nepalOffset.utcOffsetLabel !== 'UTC+5:45') {
+    throw new Error('UTC+5:45 special offset regression')
+  }
+
+  try {
+    await service.setUtcOffset(7)
+    throw new Error('invalid UTC offset was accepted')
+  } catch (error) {
+    if (error.code !== 'INVALID_OFFSET') throw error
+    console.log('invalid offset rejected:', error.code)
+  }
+  await service.setUtcOffset(0)
+
   const tool = createWeatherTools(service)[0]
   const toolResult = await tool.execute({ cities: ['Tokyo'], date: '2026-12-03' })
   console.log('tool ok:', toolResult.ok)

@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'
+﻿import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,7 +16,7 @@ for (const name of dictionaryNames) {
 }
 
 const baselineKeys = Object.keys(dictionaries.EN).sort()
-assert.equal(baselineKeys.length, 104)
+assert.equal(baselineKeys.length, 113)
 
 const placeholders = (value) => [...String(value).matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort().join(',')
 

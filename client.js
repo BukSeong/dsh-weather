@@ -10,217 +10,235 @@ window.__ModuleLoader__.load({
     const API = '/dsh-weather/api';
 
     const ZH = {
-      'panel.title': 'DSH气象局',
-      'panel.subtitle': '国内外城市 · 今天起 7 天逐日预报',
-      'panel.badge': '批量',
-      'date.label': '日期',
-      'date.rangeHint': '今天起 7 天内（共 8 个日历日）',
-      'date.today': '今天',
-      'date.tomorrow': '明天',
-      'date.dayAfter': '后天',
-      'city.title': '城市',
-      'city.count': '已保存 {n} 个',
-      'city.placeholder': '输入城市名，可一次粘贴多个\n例如：北京、上海、London、New York',
-      'city.add': '添加城市',
-      'city.adding': '解析中…',
-      'city.hint': '换行、逗号、分号分隔；同名城市可用 城市|国家',
-      'city.empty': '还没有城市。添加一个或多个城市后，即可批量查询。',
-      'city.remove': '移除 {name}',
-      'city.clear': '清空城市',
-      'city.clearArmed': '再点一次清空',
-      'city.clearCancel': '取消',
-      'city.listLabel': '已保存城市',
-      'query.run': '查询天气',
-      'query.running': '查询中…',
-      'query.refresh': '刷新',
-      'query.hint': '一次查询全部已保存城市',
-      'result.title': '{date} 的预报',
-      'result.count': '{n} 个城市',
-      'result.loading': '正在查询天气预报…',
-      'result.empty': '选择日期后查看预报',
-      'result.emptyHint': '添加城市后，这里会显示每个城市的天气卡片。',
-      'result.failed': '查询失败',
-      'result.retry': '重试',
-      'result.todayPartial': '今日为剩余时段预报',
-      'result.cached': '缓存',
-      'result.coverage': '覆盖 {from}–{to}',
-      'result.noCities': '还没有可查询的城市',
-      'result.noCitiesHint': '在城市面板中批量添加城市，或使用 weather_forecast 工具直接传入城市。',
-      'result.partialFail': '{n} 个城市查询失败',
-      'result.updated': '{time} 更新',
-      'metric.high': '最高',
-      'metric.low': '最低',
-      'metric.precip': '降水',
-      'metric.wind': '最大风速',
-      'metric.humidity': '湿度',
-      'metric.cloud': '云量',
-      'unit.mm': 'mm',
-      'unit.kmh': 'km/h',
-      'unit.percent': '%',
-      'cond.clear': '晴',
-      'cond.fair': '晴间多云',
-      'cond.partly-cloudy': '多云',
-      'cond.cloudy': '阴',
-      'cond.fog': '雾',
-      'cond.rain': '雨',
-      'cond.heavy-rain': '大雨',
-      'cond.shower': '阵雨',
-      'cond.sleet': '雨夹雪',
-      'cond.snow': '雪',
-      'cond.thunder': '雷雨',
-      'cond.unknown': '天气未知',
-      'notice.added': '已添加 {n} 个城市',
-      'notice.existing': '跳过 {n} 个重复城市',
-      'notice.failed': '{n} 个城市未找到',
-      'notice.removed': '已移除 {name}',
-      'notice.cleared': '已清空 {n} 个城市',
-      'notice.addError': '添加失败：{message}',
-      'notice.removeError': '移除失败：{message}',
-      'notice.clearError': '清空失败：{message}',
-      'notice.queryError': '查询失败：{message}',
-      'notice.dismiss': '关闭通知',
-      'notice.sep': '，',
-      'notice.detailSep': '：',
-      'state.loading': '正在连接 DSH 气象局…',
-      'state.offline': '无法连接插件后端',
-      'state.offlineHint': '请确认插件已启用，然后重试。',
-      'state.retry': '重试',
-      'error.NOT_FOUND': '没有找到这个城市，请尝试更完整的名称或英文名。',
-      'error.INVALID_CITY': '城市名无效。',
-      'error.DATE_INVALID': '日期格式无效。',
-      'error.DATE_OUT_OF_RANGE': '日期超出范围：只能查询今天起 7 天内。',
-      'error.NO_CITIES': '还没有可查询的城市。',
-      'error.NO_DATA': '该日期暂无逐小时预报，请换一天或稍后重试。',
-      'error.NETWORK': '网络连接失败，请检查网络后重试。',
-      'error.TIMEOUT': '请求超时，请稍后重试。',
-      'error.UPSTREAM': '天气服务暂时不可用，请稍后重试。',
-      'error.RATE_LIMITED': '请求过于频繁，请稍后重试。',
-      'error.LIMIT': '数量超过上限，请减少城市后重试。',
-      'error.BAD_JSON': '请求格式有误，请重试。',
-      'error.BAD_REQUEST': '请求参数有误，请检查后重试。',
-      'error.BODY_TOO_LARGE': '一次提交的内容过多，请减少城市数量。',
-      'error.CONFIRM_REQUIRED': '需要确认后才能清空。',
-      'error.FORBIDDEN': '请求来源不受支持。',
-      'error.ERROR': '插件内部错误，请稍后重试。',
-      'footer.source': '天气：MET Norway（CC BY 4.0）· 地理：本地中国城市库 / Open-Meteo',
-      'footer.cache': '结果缓存 10 分钟',
-      'footer.automation': '自动化工具：weather_forecast / weather_cities',
-      'aria.panel': 'DSH气象局面板',
-      'aria.date': '选择预报日期',
-      'aria.cityInput': '批量输入城市名',
-      'aria.results': '天气预报结果',
-      'aria.dismiss': '关闭通知',
-      'aria.remove': '移除 {name}',
-      'aria.refresh': '刷新天气预报',
-      'misc.unknownCity': '未知城市',
-      'misc.range': '—',
+      "panel.title": "DSH气象局",
+      "panel.subtitle": "国内外城市 · 今天起 7 天逐日预报",
+      "panel.badge": "批量",
+      "date.label": "日期",
+      "date.rangeHint": "今天起 7 天内（共 8 个日历日）",
+      "date.today": "今天",
+      "date.tomorrow": "明天",
+      "date.dayAfter": "后天",
+      "city.title": "城市",
+      "city.count": "已保存 {n} 个",
+      "city.placeholder": "输入城市名，可一次粘贴多个\n例如：北京、上海、London、New York",
+      "city.add": "添加城市",
+      "city.adding": "解析中…",
+      "city.hint": "换行、逗号、分号分隔；同名城市可用 城市|国家",
+      "city.empty": "还没有城市。添加一个或多个城市后，即可批量查询。",
+      "city.remove": "移除 {name}",
+      "city.clear": "清空城市",
+      "city.clearArmed": "再点一次清空",
+      "city.clearCancel": "取消",
+      "city.listLabel": "已保存城市",
+      "query.run": "查询天气",
+      "query.running": "查询中…",
+      "query.refresh": "刷新",
+      "query.hint": "一次查询全部已保存城市",
+      "result.title": "{date} 的预报",
+      "result.count": "{n} 个城市",
+      "result.loading": "正在查询天气预报…",
+      "result.empty": "选择日期后查看预报",
+      "result.emptyHint": "添加城市后，这里会显示每个城市的天气卡片。",
+      "result.failed": "查询失败",
+      "result.retry": "重试",
+      "result.todayPartial": "今日为剩余时段预报",
+      "result.cached": "缓存",
+      "result.coverage": "覆盖 {from}–{to}",
+      "result.noCities": "还没有可查询的城市",
+      "result.noCitiesHint": "在城市面板中批量添加城市，或使用 weather_forecast 工具直接传入城市。",
+      "result.partialFail": "{n} 个城市查询失败",
+      "result.updated": "{time} 更新",
+      "metric.high": "最高",
+      "metric.low": "最低",
+      "metric.precip": "降水",
+      "metric.wind": "最大风速",
+      "metric.humidity": "湿度",
+      "metric.cloud": "云量",
+      "unit.mm": "mm",
+      "unit.kmh": "km/h",
+      "unit.percent": "%",
+      "cond.clear": "晴",
+      "cond.fair": "晴间多云",
+      "cond.partly-cloudy": "多云",
+      "cond.cloudy": "阴",
+      "cond.fog": "雾",
+      "cond.rain": "雨",
+      "cond.heavy-rain": "大雨",
+      "cond.shower": "阵雨",
+      "cond.sleet": "雨夹雪",
+      "cond.snow": "雪",
+      "cond.thunder": "雷雨",
+      "cond.unknown": "天气未知",
+      "notice.added": "已添加 {n} 个城市",
+      "notice.existing": "跳过 {n} 个重复城市",
+      "notice.failed": "{n} 个城市未找到",
+      "notice.removed": "已移除 {name}",
+      "notice.cleared": "已清空 {n} 个城市",
+      "notice.addError": "添加失败：{message}",
+      "notice.removeError": "移除失败：{message}",
+      "notice.clearError": "清空失败：{message}",
+      "notice.queryError": "查询失败：{message}",
+      "notice.dismiss": "关闭通知",
+      "notice.sep": "，",
+      "notice.detailSep": "：",
+      "state.loading": "正在连接 DSH 气象局…",
+      "state.offline": "无法连接插件后端",
+      "state.offlineHint": "请确认插件已启用，然后重试。",
+      "state.retry": "重试",
+      "error.NOT_FOUND": "没有找到这个城市，请尝试更完整的名称或英文名。",
+      "error.INVALID_CITY": "城市名无效。",
+      "error.DATE_INVALID": "日期格式无效。",
+      "error.DATE_OUT_OF_RANGE": "日期超出范围：只能查询今天起 7 天内。",
+      "error.NO_CITIES": "还没有可查询的城市。",
+      "error.NO_DATA": "该日期暂无逐小时预报，请换一天或稍后重试。",
+      "error.NETWORK": "网络连接失败，请检查网络后重试。",
+      "error.TIMEOUT": "请求超时，请稍后重试。",
+      "error.UPSTREAM": "天气服务暂时不可用，请稍后重试。",
+      "error.RATE_LIMITED": "请求过于频繁，请稍后重试。",
+      "error.LIMIT": "数量超过上限，请减少城市后重试。",
+      "error.BAD_JSON": "请求格式有误，请重试。",
+      "error.BAD_REQUEST": "请求参数有误，请检查后重试。",
+      "error.BODY_TOO_LARGE": "一次提交的内容过多，请减少城市数量。",
+      "error.CONFIRM_REQUIRED": "需要确认后才能清空。",
+      "error.FORBIDDEN": "请求来源不受支持。",
+      "error.ERROR": "插件内部错误，请稍后重试。",
+      "footer.source": "天气：MET Norway（CC BY 4.0）· 地理：本地中国城市库 / Open-Meteo",
+      "footer.cache": "结果缓存 10 分钟",
+      "footer.automation": "自动化工具：weather_forecast / weather_cities",
+      "aria.panel": "DSH气象局面板",
+      "aria.date": "选择预报日期",
+      "aria.cityInput": "批量输入城市名",
+      "aria.results": "天气预报结果",
+      "aria.dismiss": "关闭通知",
+      "aria.remove": "移除 {name}",
+      "aria.refresh": "刷新天气预报",
+      "misc.unknownCity": "未知城市",
+      "misc.range": "—",
+      "settings.language": "语言",
+      "settings.timezone": "时区",
+      "settings.languageHint": "将切换整个 DSH 界面的语言。",
+      "settings.timezoneHint": "用于计算“今天”和日期范围；城市预报仍按各自当地日期。",
+      "settings.saving": "保存中…",
+      "settings.savedTimezone": "时区已设为 {zone}。",
+      "settings.languageError": "切换语言失败：{message}",
+      "settings.timezoneError": "保存时区失败：{message}",
+      "error.INVALID_OFFSET": "时区偏移无效。"
     };
 
     const EN = {
-      'panel.title': 'DSH Weather Bureau',
-      'panel.subtitle': 'Cities at home and abroad · daily forecasts for the next 7 days',
-      'panel.badge': 'Batch',
-      'date.label': 'Date',
-      'date.rangeHint': 'Today through 7 days ahead (8 calendar days)',
-      'date.today': 'Today',
-      'date.tomorrow': 'Tomorrow',
-      'date.dayAfter': 'In 2 days',
-      'city.title': 'Cities',
-      'city.count': '{n} saved',
-      'city.placeholder': 'Type city names; paste several at once\nFor example: Beijing, Shanghai, London, New York',
-      'city.add': 'Add cities',
-      'city.adding': 'Resolving…',
-      'city.hint': 'Separate with new lines, commas, or semicolons; use City|Country for ambiguous names',
-      'city.empty': 'No cities yet. Add one or more cities to query them together.',
-      'city.remove': 'Remove {name}',
-      'city.clear': 'Clear cities',
-      'city.clearArmed': 'Click again to clear',
-      'city.clearCancel': 'Cancel',
-      'city.listLabel': 'Saved cities',
-      'query.run': 'Get forecast',
-      'query.running': 'Querying…',
-      'query.refresh': 'Refresh',
-      'query.hint': 'Queries every saved city at once',
-      'result.title': 'Forecast for {date}',
-      'result.count': '{n} cities',
-      'result.loading': 'Fetching the forecast…',
-      'result.empty': 'Pick a date to see the forecast',
-      'result.emptyHint': 'After you add cities, each one gets a weather card here.',
-      'result.failed': 'Forecast failed',
-      'result.retry': 'Retry',
-      'result.todayPartial': 'Remaining hours of today',
-      'result.cached': 'Cached',
-      'result.coverage': 'Covers {from}–{to}',
-      'result.noCities': 'No cities to query yet',
-      'result.noCitiesHint': 'Add cities in the Cities box, or pass cities directly through the weather_forecast tool.',
-      'result.partialFail': '{n} cities failed',
-      'result.updated': 'Updated {time}',
-      'metric.high': 'High',
-      'metric.low': 'Low',
-      'metric.precip': 'Precipitation',
-      'metric.wind': 'Max wind',
-      'metric.humidity': 'Humidity',
-      'metric.cloud': 'Cloud cover',
-      'unit.mm': 'mm',
-      'unit.kmh': 'km/h',
-      'unit.percent': '%',
-      'cond.clear': 'Clear',
-      'cond.fair': 'Fair',
-      'cond.partly-cloudy': 'Partly cloudy',
-      'cond.cloudy': 'Cloudy',
-      'cond.fog': 'Fog',
-      'cond.rain': 'Rain',
-      'cond.heavy-rain': 'Heavy rain',
-      'cond.shower': 'Showers',
-      'cond.sleet': 'Sleet',
-      'cond.snow': 'Snow',
-      'cond.thunder': 'Thunderstorms',
-      'cond.unknown': 'Unknown',
-      'notice.added': 'Added {n} cities',
-      'notice.existing': 'Skipped {n} duplicate cities',
-      'notice.failed': '{n} cities not found',
-      'notice.removed': 'Removed {name}',
-      'notice.cleared': 'Cleared {n} cities',
-      'notice.addError': 'Could not add cities: {message}',
-      'notice.removeError': 'Could not remove the city: {message}',
-      'notice.clearError': 'Could not clear cities: {message}',
-      'notice.queryError': 'Forecast failed: {message}',
-      'notice.dismiss': 'Dismiss notification',
-      'notice.sep': ', ',
-      'notice.detailSep': ': ',
-      'state.loading': 'Connecting to DSH Weather Bureau…',
-      'state.offline': 'Cannot reach the plugin backend',
-      'state.offlineHint': 'Make sure the plugin is enabled, then retry.',
-      'state.retry': 'Retry',
-      'error.NOT_FOUND': 'City not found. Try a fuller name or the English name.',
-      'error.INVALID_CITY': 'The city name is not valid.',
-      'error.DATE_INVALID': 'The date format is not valid.',
-      'error.DATE_OUT_OF_RANGE': 'That date is outside the range: use today through the next 7 days.',
-      'error.NO_CITIES': 'There are no cities to query.',
-      'error.NO_DATA': 'No hourly forecast is available for that date. Try another day or retry later.',
-      'error.NETWORK': 'Network connection failed. Check the connection and retry.',
-      'error.TIMEOUT': 'The request timed out. Try again shortly.',
-      'error.UPSTREAM': 'The weather service is temporarily unavailable. Try again shortly.',
-      'error.RATE_LIMITED': 'Too many requests. Try again shortly.',
-      'error.LIMIT': 'The limit was exceeded. Remove some cities and retry.',
-      'error.BAD_JSON': 'The request was malformed. Try again.',
-      'error.BAD_REQUEST': 'The request parameters are not valid. Check them and retry.',
-      'error.BODY_TOO_LARGE': 'Too much text was submitted. Add fewer cities at once.',
-      'error.CONFIRM_REQUIRED': 'Confirmation is required before clearing.',
-      'error.FORBIDDEN': 'The request origin is not supported.',
-      'error.ERROR': 'The plugin hit an internal error. Try again shortly.',
-      'footer.source': 'Weather: MET Norway (CC BY 4.0) · Geocoding: local China cities / Open-Meteo',
-      'footer.cache': 'Results cached for 10 minutes',
-      'footer.automation': 'Automation tools: weather_forecast / weather_cities',
-      'aria.panel': 'DSH Weather Bureau panel',
-      'aria.date': 'Choose a forecast date',
-      'aria.cityInput': 'Enter multiple city names',
-      'aria.results': 'Weather forecast results',
-      'aria.dismiss': 'Dismiss notification',
-      'aria.remove': 'Remove {name}',
-      'aria.refresh': 'Refresh the forecast',
-      'misc.unknownCity': 'Unknown city',
-      'misc.range': '—',
+      "panel.title": "DSH Weather Bureau",
+      "panel.subtitle": "Cities at home and abroad · daily forecasts for the next 7 days",
+      "panel.badge": "Batch",
+      "date.label": "Date",
+      "date.rangeHint": "Today through 7 days ahead (8 calendar days)",
+      "date.today": "Today",
+      "date.tomorrow": "Tomorrow",
+      "date.dayAfter": "In 2 days",
+      "city.title": "Cities",
+      "city.count": "{n} saved",
+      "city.placeholder": "Type city names; paste several at once\nFor example: Beijing, Shanghai, London, New York",
+      "city.add": "Add cities",
+      "city.adding": "Resolving…",
+      "city.hint": "Separate with new lines, commas, or semicolons; use City|Country for ambiguous names",
+      "city.empty": "No cities yet. Add one or more cities to query them together.",
+      "city.remove": "Remove {name}",
+      "city.clear": "Clear cities",
+      "city.clearArmed": "Click again to clear",
+      "city.clearCancel": "Cancel",
+      "city.listLabel": "Saved cities",
+      "query.run": "Get forecast",
+      "query.running": "Querying…",
+      "query.refresh": "Refresh",
+      "query.hint": "Queries every saved city at once",
+      "result.title": "Forecast for {date}",
+      "result.count": "{n} cities",
+      "result.loading": "Fetching the forecast…",
+      "result.empty": "Pick a date to see the forecast",
+      "result.emptyHint": "After you add cities, each one gets a weather card here.",
+      "result.failed": "Forecast failed",
+      "result.retry": "Retry",
+      "result.todayPartial": "Remaining hours of today",
+      "result.cached": "Cached",
+      "result.coverage": "Covers {from}–{to}",
+      "result.noCities": "No cities to query yet",
+      "result.noCitiesHint": "Add cities in the Cities box, or pass cities directly through the weather_forecast tool.",
+      "result.partialFail": "{n} cities failed",
+      "result.updated": "Updated {time}",
+      "metric.high": "High",
+      "metric.low": "Low",
+      "metric.precip": "Precipitation",
+      "metric.wind": "Max wind",
+      "metric.humidity": "Humidity",
+      "metric.cloud": "Cloud cover",
+      "unit.mm": "mm",
+      "unit.kmh": "km/h",
+      "unit.percent": "%",
+      "cond.clear": "Clear",
+      "cond.fair": "Fair",
+      "cond.partly-cloudy": "Partly cloudy",
+      "cond.cloudy": "Cloudy",
+      "cond.fog": "Fog",
+      "cond.rain": "Rain",
+      "cond.heavy-rain": "Heavy rain",
+      "cond.shower": "Showers",
+      "cond.sleet": "Sleet",
+      "cond.snow": "Snow",
+      "cond.thunder": "Thunderstorms",
+      "cond.unknown": "Unknown",
+      "notice.added": "Added {n} cities",
+      "notice.existing": "Skipped {n} duplicate cities",
+      "notice.failed": "{n} cities not found",
+      "notice.removed": "Removed {name}",
+      "notice.cleared": "Cleared {n} cities",
+      "notice.addError": "Could not add cities: {message}",
+      "notice.removeError": "Could not remove the city: {message}",
+      "notice.clearError": "Could not clear cities: {message}",
+      "notice.queryError": "Forecast failed: {message}",
+      "notice.dismiss": "Dismiss notification",
+      "notice.sep": ", ",
+      "notice.detailSep": ": ",
+      "state.loading": "Connecting to DSH Weather Bureau…",
+      "state.offline": "Cannot reach the plugin backend",
+      "state.offlineHint": "Make sure the plugin is enabled, then retry.",
+      "state.retry": "Retry",
+      "error.NOT_FOUND": "City not found. Try a fuller name or the English name.",
+      "error.INVALID_CITY": "The city name is not valid.",
+      "error.DATE_INVALID": "The date format is not valid.",
+      "error.DATE_OUT_OF_RANGE": "That date is outside the range: use today through the next 7 days.",
+      "error.NO_CITIES": "There are no cities to query.",
+      "error.NO_DATA": "No hourly forecast is available for that date. Try another day or retry later.",
+      "error.NETWORK": "Network connection failed. Check the connection and retry.",
+      "error.TIMEOUT": "The request timed out. Try again shortly.",
+      "error.UPSTREAM": "The weather service is temporarily unavailable. Try again shortly.",
+      "error.RATE_LIMITED": "Too many requests. Try again shortly.",
+      "error.LIMIT": "The limit was exceeded. Remove some cities and retry.",
+      "error.BAD_JSON": "The request was malformed. Try again.",
+      "error.BAD_REQUEST": "The request parameters are not valid. Check them and retry.",
+      "error.BODY_TOO_LARGE": "Too much text was submitted. Add fewer cities at once.",
+      "error.CONFIRM_REQUIRED": "Confirmation is required before clearing.",
+      "error.FORBIDDEN": "The request origin is not supported.",
+      "error.ERROR": "The plugin hit an internal error. Try again shortly.",
+      "footer.source": "Weather: MET Norway (CC BY 4.0) · Geocoding: local China cities / Open-Meteo",
+      "footer.cache": "Results cached for 10 minutes",
+      "footer.automation": "Automation tools: weather_forecast / weather_cities",
+      "aria.panel": "DSH Weather Bureau panel",
+      "aria.date": "Choose a forecast date",
+      "aria.cityInput": "Enter multiple city names",
+      "aria.results": "Weather forecast results",
+      "aria.dismiss": "Dismiss notification",
+      "aria.remove": "Remove {name}",
+      "aria.refresh": "Refresh the forecast",
+      "misc.unknownCity": "Unknown city",
+      "misc.range": "—",
+      "settings.language": "Language",
+      "settings.timezone": "Time zone",
+      "settings.languageHint": "Changes the language of the whole DSH interface.",
+      "settings.timezoneHint": "Used for today and the date range; each city forecast still uses its local date.",
+      "settings.saving": "Saving…",
+      "settings.savedTimezone": "Time zone set to {zone}.",
+      "settings.languageError": "Could not change the language: {message}",
+      "settings.timezoneError": "Could not save the time zone: {message}",
+      "error.INVALID_OFFSET": "The time zone offset is not valid."
     };
 
     const ZH_TW = {
@@ -327,7 +345,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "移除 {name}",
       "aria.refresh": "重新整理天氣預報",
       "misc.unknownCity": "未知城市",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "語言",
+      "settings.timezone": "時區",
+      "settings.languageHint": "將切換整個 DSH 介面的語言。",
+      "settings.timezoneHint": "用於計算「今天」和日期範圍；城市預報仍按各自當地日期。",
+      "settings.saving": "儲存中…",
+      "settings.savedTimezone": "時區已設為 {zone}。",
+      "settings.languageError": "切換語言失敗：{message}",
+      "settings.timezoneError": "儲存時區失敗：{message}",
+      "error.INVALID_OFFSET": "時區偏移無效。"
     };
 
     const ES = {
@@ -434,7 +461,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "Eliminar {name}",
       "aria.refresh": "Actualizar el pronóstico",
       "misc.unknownCity": "Ciudad desconocida",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "Idioma",
+      "settings.timezone": "Zona horaria",
+      "settings.languageHint": "Cambia el idioma de toda la interfaz de DSH.",
+      "settings.timezoneHint": "Se usa para hoy y el rango de fechas; el pronóstico de cada ciudad sigue usando su fecha local.",
+      "settings.saving": "Guardando…",
+      "settings.savedTimezone": "Zona horaria ajustada a {zone}.",
+      "settings.languageError": "No se pudo cambiar el idioma: {message}",
+      "settings.timezoneError": "No se pudo guardar la zona horaria: {message}",
+      "error.INVALID_OFFSET": "El desplazamiento de zona horaria no es válido."
     };
 
     const KO = {
@@ -541,7 +577,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "{name} 삭제",
       "aria.refresh": "예보 새로고침",
       "misc.unknownCity": "알 수 없는 도시",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "언어",
+      "settings.timezone": "시간대",
+      "settings.languageHint": "DSH 전체 인터페이스의 언어를 변경합니다.",
+      "settings.timezoneHint": "오늘과 날짜 범위를 계산하는 데 사용됩니다. 각 도시의 예보는 해당 도시의 현지 날짜를 사용합니다.",
+      "settings.saving": "저장 중…",
+      "settings.savedTimezone": "시간대가 {zone}로 설정되었습니다.",
+      "settings.languageError": "언어를 변경하지 못했습니다: {message}",
+      "settings.timezoneError": "시간대를 저장하지 못했습니다: {message}",
+      "error.INVALID_OFFSET": "시간대 오프셋이 올바르지 않습니다."
     };
 
     const FR = {
@@ -648,7 +693,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "Supprimer {name}",
       "aria.refresh": "Actualiser les prévisions",
       "misc.unknownCity": "Ville inconnue",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "Langue",
+      "settings.timezone": "Fuseau horaire",
+      "settings.languageHint": "Change la langue de toute l'interface DSH.",
+      "settings.timezoneHint": "Sert à calculer aujourd'hui et la plage de dates ; les prévisions de chaque ville restent à leur date locale.",
+      "settings.saving": "Enregistrement…",
+      "settings.savedTimezone": "Fuseau horaire réglé sur {zone}.",
+      "settings.languageError": "Impossible de changer la langue : {message}",
+      "settings.timezoneError": "Impossible d'enregistrer le fuseau horaire : {message}",
+      "error.INVALID_OFFSET": "Le décalage horaire n'est pas valide."
     };
 
     const DE = {
@@ -755,7 +809,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "{name} entfernen",
       "aria.refresh": "Vorhersage aktualisieren",
       "misc.unknownCity": "Unbekannte Stadt",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "Sprache",
+      "settings.timezone": "Zeitzone",
+      "settings.languageHint": "Ändert die Sprache der gesamten DSH-Oberfläche.",
+      "settings.timezoneHint": "Wird für heute und den Datumsbereich verwendet; die Vorhersage jeder Stadt verwendet weiterhin ihr lokales Datum.",
+      "settings.saving": "Wird gespeichert…",
+      "settings.savedTimezone": "Zeitzone auf {zone} gesetzt.",
+      "settings.languageError": "Sprache konnte nicht geändert werden: {message}",
+      "settings.timezoneError": "Zeitzone konnte nicht gespeichert werden: {message}",
+      "error.INVALID_OFFSET": "Der Zeitzonen-Offset ist ungültig."
     };
 
     const MS = {
@@ -862,7 +925,16 @@ window.__ModuleLoader__.load({
       "aria.remove": "Buang {name}",
       "aria.refresh": "Muat semula ramalan",
       "misc.unknownCity": "Bandar tidak diketahui",
-      "misc.range": "—"
+      "misc.range": "—",
+      "settings.language": "Bahasa",
+      "settings.timezone": "Zon waktu",
+      "settings.languageHint": "Menukar bahasa seluruh antara muka DSH.",
+      "settings.timezoneHint": "Digunakan untuk hari ini dan julat tarikh; ramalan setiap bandar masih menggunakan tarikh tempatannya.",
+      "settings.saving": "Menyimpan…",
+      "settings.savedTimezone": "Zon waktu ditetapkan kepada {zone}.",
+      "settings.languageError": "Gagal menukar bahasa: {message}",
+      "settings.timezoneError": "Gagal menyimpan zon waktu: {message}",
+      "error.INVALID_OFFSET": "Ofset zon waktu tidak sah."
     };
 
     const CSS = `
@@ -924,6 +996,24 @@ window.__ModuleLoader__.load({
   font-size: 18px; line-height: 1;
 }
 .dw-icon-btn:hover { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+.dw-settings {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 22px;
+  padding: 12px 16px; border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 13px; background: var(--dsw-alias-bg-layer-1);
+}
+.dw-setting { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+.dw-select {
+  height: 31px; padding: 0 9px;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
+  font: inherit; font-size: 12.5px; color-scheme: light dark;
+}
+.dw-select:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+.dw-settings-status { color: var(--dsw-alias-label-secondary); font-size: 11.5px; padding-bottom: 8px; }
+.dw-settings-hint {
+  flex-basis: 100%; color: var(--dsw-alias-label-secondary);
+  font-size: 11px; line-height: 1.45;
+}
 .dw-toolbar {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
   padding: 15px 17px; border: 1px solid var(--dsw-alias-border-l1);
@@ -1145,6 +1235,7 @@ window.__ModuleLoader__.load({
   .dw-head { align-items: flex-start; }
   .dw-title { font-size: 19px; }
   .dw-toolbar { align-items: stretch; }
+  .dw-setting { flex: 1 1 140px; min-width: 0; }
   .dw-query-block { justify-content: flex-end; }
   .dw-weather-grid { grid-template-columns: 1fr; }
 }
@@ -1182,6 +1273,49 @@ window.__ModuleLoader__.load({
       return locales[primary] || 'en-US';
     }
 
+    const SUPPORTED_LANGUAGES = [
+      { id: 'zh', label: '简体中文' },
+      { id: 'zh-TW', label: '繁體中文' },
+      { id: 'en', label: 'English' },
+      { id: 'es', label: 'Español' },
+      { id: 'ko', label: '한국어' },
+      { id: 'fr', label: 'Français' },
+      { id: 'de', label: 'Deutsch' },
+      { id: 'ms', label: 'Bahasa Melayu' },
+    ];
+
+    const UTC_OFFSET_OPTIONS = [
+      -720, -660, -600, -570, -540, -480, -420, -360, -300, -240, -210, -180,
+      -120, -60, 0, 60, 120, 180, 210, 240, 270, 300, 330, 345, 360, 390,
+      420, 480, 525, 540, 570, 600, 630, 660, 720, 765, 780, 825, 840,
+    ];
+
+    function supportedLanguageId(language) {
+      const tag = String(language || '').trim().toLowerCase();
+      if (tag.startsWith('zh')) {
+        return /(?:^|[-_])(tw|hk|mo|hant)(?:$|[-_])/.test(tag) ? 'zh-TW' : 'zh';
+      }
+      const primary = tag.split(/[-_]/)[0];
+      return SUPPORTED_LANGUAGES.some((entry) => entry.id === primary) ? primary : 'en';
+    }
+
+    function formatUtcOffset(minutes) {
+      const value = Number(minutes) || 0;
+      const sign = value < 0 ? '-' : '+';
+      const absolute = Math.abs(value);
+      const hours = Math.floor(absolute / 60);
+      const rest = absolute % 60;
+      return `UTC${sign}${hours}${rest ? `:${String(rest).padStart(2, '0')}` : ''}`;
+    }
+
+    function timezoneOptions(current) {
+      const values = [...UTC_OFFSET_OPTIONS];
+      if (Number.isInteger(current) && !values.includes(current)) values.push(current);
+      return values
+        .sort((a, b) => a - b)
+        .map((value) => ({ value, label: formatUtcOffset(value) }));
+    }
+
     function dateValue(date) {
       const [year, month, day] = date.split('-').map(Number);
       return new Date(year, month - 1, day, 12, 0, 0);
@@ -1195,9 +1329,18 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function formatClock(iso, locale) {
+    function formatClock(iso, locale, offsetMinutes) {
       try {
-        return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+        const date = new Date(iso);
+        if (Number.isFinite(Number(offsetMinutes))) {
+          const shifted = new Date(date.getTime() + Number(offsetMinutes) * 60_000);
+          return new Intl.DateTimeFormat(locale, {
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'UTC',
+          }).format(shifted);
+        }
+        return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date);
       } catch {
         return '';
       }
@@ -1497,12 +1640,13 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function Panel({ t }) {
+    function Panel({ t, setLanguage }) {
       const [state, setState] = useState(null);
       const [selectedDate, setSelectedDate] = useState('');
       const [draft, setDraft] = useState('');
       const [busy, setBusy] = useState('state');
       const [querying, setQuerying] = useState(false);
+      const [savingSettings, setSavingSettings] = useState(false);
       const [forecast, setForecast] = useState(null);
       const [notice, setNotice] = useState(null);
       const [loadError, setLoadError] = useState(null);
@@ -1516,6 +1660,7 @@ window.__ModuleLoader__.load({
         || (typeof navigator !== 'undefined' && navigator.language)
         || 'zh-CN';
       const intlLocale = intlLocaleFor(activeLanguage);
+      const activeLanguageId = supportedLanguageId(activeLanguage);
 
       const tr = useMemo(
         () => (key, vars) => interpolate(t(key), vars),
@@ -1587,6 +1732,50 @@ window.__ModuleLoader__.load({
       }, [selectedDate, revision, queryToken, state && state.cities.length]);
 
       const describe = (failure) => localizeError(t, failure && failure.code, failure && failure.message);
+
+      const changeLanguage = (event) => {
+        const id = event.target.value;
+        setNotice(null);
+        if (typeof setLanguage !== 'function') {
+          setNotice({ kind: 'error', text: tr('settings.languageError', { message: t('error.ERROR') }) });
+          return;
+        }
+        const result = setLanguage(id);
+        if (result && result.ok === false) {
+          setNotice({
+            kind: 'error',
+            text: tr('settings.languageError', { message: result.error || t('error.ERROR') }),
+          });
+        }
+      };
+
+      const changeTimezone = async (event) => {
+        const next = Number(event.target.value);
+        if (!Number.isFinite(next) || savingSettings) return;
+        setSavingSettings(true);
+        setNotice(null);
+        try {
+          const nextState = await request('/settings', {
+            method: 'POST',
+            body: { utcOffsetMinutes: next },
+          });
+          if (!mountedRef.current) return;
+          setState(nextState);
+          setSelectedDate((current) =>
+            !current || current < nextState.today || current > nextState.range.max
+              ? nextState.today
+              : current,
+          );
+          setRevision((valueNow) => valueNow + 1);
+          setNotice({ kind: 'ok', text: tr('settings.savedTimezone', { zone: formatUtcOffset(next) }) });
+        } catch (failure) {
+          if (mountedRef.current) {
+            setNotice({ kind: 'error', text: tr('settings.timezoneError', { message: describe(failure) }) });
+          }
+        } finally {
+          if (mountedRef.current) setSavingSettings(false);
+        }
+      };
 
       const addCities = async () => {
         const value = draft.trim();
@@ -1736,6 +1925,53 @@ window.__ModuleLoader__.load({
                 ),
                 h('div', { className: 'dw-sub' }, t('panel.subtitle')),
               ),
+            ),
+          ),
+
+          h(
+            'section',
+            { className: 'dw-settings', 'aria-label': t('settings.language') + ' / ' + t('settings.timezone') },
+            h(
+              'label',
+              { className: 'dw-setting' },
+              h('span', { className: 'dw-label' }, t('settings.language')),
+              h(
+                'select',
+                {
+                  className: 'dw-select',
+                  value: activeLanguageId,
+                  disabled: savingSettings,
+                  onChange: changeLanguage,
+                  'aria-label': t('settings.language'),
+                },
+                SUPPORTED_LANGUAGES.map((language) =>
+                  h('option', { key: language.id, value: language.id }, language.label),
+                ),
+              ),
+            ),
+            h(
+              'label',
+              { className: 'dw-setting' },
+              h('span', { className: 'dw-label' }, t('settings.timezone')),
+              h(
+                'select',
+                {
+                  className: 'dw-select',
+                  value: state.utcOffsetMinutes,
+                  disabled: savingSettings,
+                  onChange: changeTimezone,
+                  'aria-label': t('settings.timezone'),
+                },
+                timezoneOptions(state.utcOffsetMinutes).map((option) =>
+                  h('option', { key: option.value, value: option.value }, option.label),
+                ),
+              ),
+            ),
+            savingSettings ? h('span', { className: 'dw-settings-status' }, t('settings.saving')) : null,
+            h(
+              'div',
+              { className: 'dw-settings-hint' },
+              `${t('settings.languageHint')} ${t('settings.timezoneHint')}`,
             ),
           ),
 
@@ -1934,7 +2170,9 @@ window.__ModuleLoader__.load({
                       ? tr('result.count', { n: results.length })
                       : t('query.hint'),
                     forecast && forecast.queriedAt
-                      ? ` · ${tr('result.updated', { time: formatClock(forecast.queriedAt, intlLocale) })}`
+                      ? ` · ${tr('result.updated', {
+                        time: formatClock(forecast.queriedAt, intlLocale, state.utcOffsetMinutes),
+                      })}`
                       : '',
                   ),
                 ),
@@ -2051,6 +2289,17 @@ window.__ModuleLoader__.load({
           }
         }
         const t = locale && locale.bind ? locale.bind(NS) : (key) => ZH[key] || key;
+        const setLanguage = (id) => {
+          if (!locale || typeof locale.setLocale !== 'function') {
+            return { ok: false, error: t('error.ERROR') };
+          }
+          try {
+            locale.setLocale(id);
+            return { ok: true };
+          } catch (error) {
+            return { ok: false, error: String((error && error.message) || error) };
+          }
+        };
 
         ctx.slots.inject('sidebar.panellist', () =>
           ctx.slots.register(
@@ -2061,7 +2310,7 @@ window.__ModuleLoader__.load({
 
         ctx.slots.inject('main', () =>
           ctx.slots.register({ name: 'main', key: PANEL_ID }, function DshWeatherPanel() {
-            return h(Panel, { t });
+            return h(Panel, { t, setLanguage });
           }),
         );
       },
