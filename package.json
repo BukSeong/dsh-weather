@@ -1,0 +1,43 @@
+{
+  "name": "@local/dsh-weather",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 气象局：侧边栏批量城市天气预报，以及供自动化任务调用的 weather_forecast / weather_cities 工具。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BukSeong/dsh-weather.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

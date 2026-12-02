@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Weather Bureau",
+    "description": "Open DSH Weather Bureau in the left sidebar for daily forecasts for cities in China and abroad from today through the next 7 days. Add cities in the Cities box, then query them all at once. Host tools weather_forecast and weather_cities let DSH fetch weather during unattended tasks without opening the panel. Chinese cities use a bundled administrative city index (prefecture- and county-level cities); other places use Open-Meteo / GeoNames. Weather comes from MET Norway. Queries send the city name or coordinates to the relevant public service, and results are cached in memory for 10 minutes. Disabling the plugin removes both the sidebar entry and the tools."
+  }
+}
